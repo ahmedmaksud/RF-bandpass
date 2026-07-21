@@ -6,13 +6,13 @@
 %
 % Loss model: each INDUCTOR carries its series ESR w0*L/Q (Q = 50 defined at fq = 2.4 GHz);
 % capacitors are ideal by default.
-% This model matches the ngspice result and the reported curves:
+% This model matches the ngspice result:
 % S21 skirts of -110 dB @ 1 GHz / -89 dB @ 4 GHz, S21 peak about -5 dB.
 % Set capQ = 50 below to also load the capacitors (uniform-Q variant; deepens IL to ~ -10.6 dB).
 
 clear; clc; close all;
 
-%% Design values (Table I of the report; C2/C3 corrected to fF per schematic)
+%% Design values
 f0 = 2.4e9; w0 = 2 * pi * f0; Q = 50; Z0 = 50;
 capQ = inf; % inf = as-simulated; 50 = uniform-Q variant
 

@@ -32,8 +32,7 @@ C3  n4b out  144.7f
 
 RL  out 0    50
 
-* Fine 1 MHz sweep (3001 points): resolves the true S11 null, which a
-* coarse sweep (like the report's) aliases past. See the meas results.
+* Fine 1 MHz sweep (3001 points): resolves the true S11 null, which a coarse sweep would alias past. See the meas results.
 .ac lin 3001 1g 4g
 
 .control

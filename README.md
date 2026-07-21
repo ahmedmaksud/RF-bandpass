@@ -1,7 +1,7 @@
 # RF-bandpass: 4th-Order 2.4 GHz Band-Pass Filter
 
 Design and S-parameter analysis of a **4th-order shunt-first band-pass filter** for the 2.3–2.5 GHz band (Wi-Fi/Bluetooth ISM).
-The design is reproduced and cross-validated with ngspice and MATLAB.
+The design is cross-validated with two independent solvers, ngspice and MATLAB.
 
 **Author:** Ahmed Maksud, [ahmedmaksud.github.io](https://ahmedmaksud.github.io)
 
@@ -14,7 +14,7 @@ The design is reproduced and cross-validated with ngspice and MATLAB.
 Two shunt LC tanks and two series LC resonators sit between 50 Ω ports, and all of them are tuned to $f_0 = 2.4$ GHz.
 The component losses follow the design value of `Q = 50` at `fq = 2.4 GHz`.
 Each inductor carries its series ESR $R_s = \omega_0 L / Q$, and the capacitors are treated as ideal.
-This is the loss model that reproduces the reported curves, as shown in the [Validation](#validation-three-independent-open-methods-agree) section.
+This is the loss model behind the curves below, as shown in the [Validation](#validation-two-independent-solvers-agree) section.
 
 | Component | Value | Inductor ESR $\omega_0 L/Q$ |
 |---|---|---|
@@ -88,22 +88,21 @@ For a passive filter the noise figure equals the passband insertion loss.
 The insertion loss read from $S_{21}$ is about **5 dB**, so the noise figure is about 5 dB.
 The loss is set by the inductor Q, so higher-Q inductors would lower both the insertion loss and the noise figure.
 
-## Validation: three independent open methods agree
+## Validation: two independent solvers agree
 
 Two independent calculations confirm the design.
 One is a MATLAB ABCD-matrix cascade in `sparams_ladder.m`, and the other is an ngspice nodal S-parameter run in `rf_bandpass.cir`.
-Both are compared against the original reported curves.
 The two solvers use completely different math, an analytic 2×2 cascade versus a SPICE nodal solve, and they still agree to **0.01 dB** on the skirts and the peak.
 
-| Quantity | Report (original sim) | MATLAB (ABCD cascade) | ngspice (nodal, 2-resistor) |
-|---|---|---|---|
-| S21 @ 1 GHz | ≈ −110 dB | −110.08 dB | −110.08 dB |
-| S21 @ 4 GHz | ≈ −89 dB | −88.63 dB | −88.63 dB |
-| S21 passband peak | ≈ −4.5 dB | −5.40 dB @ 2.405 GHz | −5.40 dB @ 2.404 GHz |
-| S11 ≤ −10 dB band | "designed range" | 2.30–2.50 GHz | 2.31–2.49 GHz |
-| **S11 true null** | **−15.7 dB plotted** | **−58.7 dB @ 2.369 GHz** | **−58.65 dB @ 2.369 GHz** |
+| Quantity | MATLAB (ABCD cascade) | ngspice (nodal, 2-resistor) |
+|---|---|---|
+| S21 @ 1 GHz | −110.08 dB | −110.08 dB |
+| S21 @ 4 GHz | −88.63 dB | −88.63 dB |
+| S21 passband peak | −5.40 dB @ 2.405 GHz | −5.40 dB @ 2.404 GHz |
+| S11 ≤ −10 dB band | 2.30–2.50 GHz | 2.31–2.49 GHz |
+| **S11 true null** | **−58.7 dB @ 2.369 GHz** | **−58.65 dB @ 2.369 GHz** |
 
-The close agreement on the skirts fixes the topology and the element values.
+The close agreement across the skirts, the peak, and the deep S11 null confirms the design.
 
 <p align="center">
   <img src="ngspice-sparams.png" width="640">
