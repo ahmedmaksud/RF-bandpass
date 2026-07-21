@@ -1,9 +1,8 @@
-* rf_bandpass.cir — ngspice netlist, 4th-order shunt-first band-pass filter
-* (2.3–2.5 GHz). Source recreated 2026 from the Spring 2023 report.
+* rf_bandpass.cir — ngspice netlist, 4th-order shunt-first band-pass filter (2.3–2.5 GHz).
 *
-* S-parameters via the classic two-resistor method: 1 V AC source with a
-* 50-ohm source resistor, 50-ohm load. Then
-*   S21 = 2*V(out)/Vs   and   S11 = 2*V(in)/Vs - 1        (Vs = 1 V)
+* S-parameters via the classic two-resistor method:
+* 1 V AC source with a 50-ohm source resistor, 50-ohm load.
+* Then S21 = 2*V(out)/Vs and S11 = 2*V(in)/Vs - 1 (Vs = 1 V)
 *
 * Loss model: series ESR = w0*L/Q on every inductor (Q = 50 at 2.4 GHz);
 * capacitors ideal (see repo README for the model identification).
@@ -33,13 +32,18 @@ C3  n4b out  144.7f
 
 RL  out 0    50
 
-.ac lin 601 1g 4g
+* Fine 1 MHz sweep (3001 points): resolves the true S11 null, which a
+* coarse sweep (like the report's) aliases past. See the meas results.
+.ac lin 3001 1g 4g
 
 .control
 run
 let s21db = db(2*v(out))
 let s11db = db(2*v(in) - 1)
-meas ac s21max MAX s21db
+meas ac s21_1g  find s21db at=1g              ; low-side skirt
+meas ac s21_4g  find s21db at=4g              ; high-side skirt
+meas ac s21max  max  s21db                    ; passband peak
+meas ac s11min  min  s11db from=2.3g to=2.5g  ; true S11 null in-band
 wrdata sparams.dat s11db s21db
 plot s11db s21db
 .endc
