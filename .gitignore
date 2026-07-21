@@ -1,5 +1,0 @@
-# Local tooling / environments (not part of the project)
-.claude/
-.venv/
-__pycache__/
-*.pyc
