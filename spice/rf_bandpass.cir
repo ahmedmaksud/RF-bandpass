@@ -1,0 +1,47 @@
+* rf_bandpass.cir — ngspice netlist, 4th-order shunt-first band-pass filter
+* (2.3–2.5 GHz). Source recreated 2026 from the Spring 2023 report.
+*
+* S-parameters via the classic two-resistor method: 1 V AC source with a
+* 50-ohm source resistor, 50-ohm load. Then
+*   S21 = 2*V(out)/Vs   and   S11 = 2*V(in)/Vs - 1        (Vs = 1 V)
+*
+* Loss model: series ESR = w0*L/Q on every inductor (Q = 50 at 2.4 GHz);
+* capacitors ideal (see repo README for the model identification).
+
+VS  src 0   dc 0 ac 1
+RS  src in  50
+
+* shunt tank 1: C1 || (L1 + ESR)
+C1  in  0    12.18p
+L1  in  n1a  361.8p
+RL1 n1a 0    0.1091
+
+* series resonator 1: L2 + ESR + C2
+L2  in  n2a  73.52n
+RL2 n2a n2b  22.17
+C2  n2b mid  59.92f
+
+* shunt tank 2: C4 || (L3 + ESR)
+C4  mid 0    29.41p
+L3  mid n3a  149.5p
+RL3 n3a 0    0.04509
+
+* series resonator 2: L4 + ESR + C3
+L4  mid n4a  30.45n
+RL4 n4a n4b  9.183
+C3  n4b out  144.7f
+
+RL  out 0    50
+
+.ac lin 601 1g 4g
+
+.control
+run
+let s21db = db(2*v(out))
+let s11db = db(2*v(in) - 1)
+meas ac s21max MAX s21db
+wrdata sparams.dat s11db s21db
+plot s11db s21db
+.endc
+
+.end
