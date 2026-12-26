@@ -73,14 +73,12 @@ A higher order needs more components and is more sensitive to tolerances, but it
 ### Q-factor
 
 The loaded quality factor is $Q = f_c / \mathrm{BW}$.
-The passband is designed to run from 2.35 to 2.45 GHz, so the bandwidth is 100 MHz.
+The filter is a 4th-order Butterworth design for the 2.3–2.5 GHz band, so the design bandwidth is 200 MHz, a fractional bandwidth of 8.33% that sets the component values above.
 
-$$Q = \frac{2.4\ \text{GHz}}{0.1\ \text{GHz}} = 24.$$
+$$Q = \frac{2.4\ \text{GHz}}{0.2\ \text{GHz}} = 12.$$
 
-A loaded Q of 24 makes the filter moderately selective.
-That is a good balance for the 2.4 GHz ISM band used by Wi-Fi and Bluetooth, since it isolates the band without the tight tolerances that a very high-Q design would need.
-The simulated −3 dB width is a little wider than 100 MHz because the ESR loss rounds off the passband edges, so the achieved Q is a bit below 24.
-The 100 MHz bandwidth and the Q of 24 are the design targets.
+In simulation, the −3 dB band runs from 2.31 to 2.49 GHz (180 MHz), so the loaded Q is about 13: the inductor ESR at Q = 50 rounds off the passband edges and narrows the band slightly.
+A loaded Q of 12 to 13 makes the filter moderately selective, a good balance for the 2.4 GHz ISM band used by Wi-Fi and Bluetooth, since it isolates the band without the tight tolerances a high-Q design would need.
 
 ### Noise figure
 
